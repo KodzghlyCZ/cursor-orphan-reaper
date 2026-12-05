@@ -1,0 +1,20 @@
+[Unit]
+Description=Reap orphaned Cursor Private Worker (cursor-agent) processes
+Documentation=https://github.com/KodzghlyCZ/cursor-orphan-reaper
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/lib/cursor-orphan-reaper/reap-cursor-orphans.sh
+Nice=10
+TimeoutStartSec=60
+KillMode=process
+# No network needed
+PrivateTmp=false
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/tmp
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

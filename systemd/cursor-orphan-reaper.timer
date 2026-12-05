@@ -1,0 +1,13 @@
+[Unit]
+Description=Periodically reap orphaned Cursor Private Worker processes
+Documentation=https://github.com/KodzghlyCZ/cursor-orphan-reaper
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Persistent=true
+Unit=cursor-orphan-reaper.service
+
+[Install]
+WantedBy=timers.target
